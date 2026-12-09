@@ -1,13 +1,20 @@
-name: Deploy ABE PORTO to GCP
+name: Deploy ABE PORTO to GCP (Archived)
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'backend/**'
-      - 'frontend/**'
-      - '.github/workflows/deploy.yml'
+  #push:
+    #branches:
+      #- main
+    #paths:
+      #- 'backend/**'
+      #- 'frontend/**'
+      #- '.github/workflows/deploy.yml'
+    
+  workflow_dispatch:
+    inputs:
+      trigger_note:
+        description: 'Manual pipeline execution trigger'
+        required: false
+        default: 'Manual test run'
 
 permissions:
   contents: 'write'
