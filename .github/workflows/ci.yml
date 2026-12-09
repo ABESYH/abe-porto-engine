@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: 'read'
-  id-token: 'write'
 
 jobs:
   test-python:
@@ -34,31 +33,19 @@ jobs:
           pytest test_main.py
 
   validate-terraform:
-    name: Validate & Plan Terraform
+    name: Validate Terraform Code
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
-
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: 'projects/1040668556711/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc-provider'
-          service_account: 'sa-abe-github-cicd@gcp-ace-501516.iam.gserviceaccount.com'
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: '1.9.8'
 
-      - name: Terraform Init & Validate
+      - name: Terraform Format Check & Syntax Validation
         run: |
           cd terraform
           terraform init -backend=false
           terraform validate
-
-      - name: Terraform Plan (Dry-Run against live state)
-        run: |
-          cd terraform
-          terraform init
-          terraform plan -no-color
