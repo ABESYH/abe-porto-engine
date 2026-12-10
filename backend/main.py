@@ -73,19 +73,22 @@ ALLOWED_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 VOICE_PROMPTS = {
     "id": (
-        'A realistic cinematic vertical portrait video of the person looking directly at the camera '
-        'with an amazed expression, speaking enthusiastically in Indonesian, '
-        '"Gila, ini portonya keren banget!". Natural studio lighting, subtle head and hand gestures.'
+        'The woman maintains eye contact with the camera, gently smiles, and makes a subtle confident hand gesture while speaking. '
+        'Natural head movement and blinking. Camera: Medium shot, subtle cinematic slow push-in, stable framing. '
+        'Audio: Clear, confident, professional Indonesian female voice with natural delivery and accurate lip synchronization, '
+        'speaking in native Indonesian, "Butuh problem solver yang adaptif dan berorientasi solusi? Pastikan ada Abe di tim anda."'
     ),
     "en": (
-        'A realistic cinematic vertical portrait video of the person looking directly at the camera '
-        'with an amazed expression, speaking enthusiastically in English, '
-        '"Whoa, this cloud portfolio is seriously impressive!". Natural studio lighting, subtle gestures.'
+        'The man looks directly into the camera, gives a confident subtle smile, and makes a natural hand gesture while speaking. '
+        'Slight head movement and realistic blinking. Camera: Medium shot, subtle cinematic slow push-in, stable framing. '
+        'Audio: Deep, confident, professional English male voice with a neutral international accent and accurate lip synchronization, '
+        'speaking in native English, "Need someone who turns challenges into solutions? Abe is the guy you looking for."'
     ),
     "zh": (
-        'A realistic cinematic vertical portrait video of the person looking directly at the camera '
-        'with an amazed expression, speaking enthusiastically in Mandarin Chinese, '
-        '"哇，这个云架构作品集太酷了！". Natural studio lighting, subtle gestures.'
+        'The woman looks directly into the camera, gently smiles, and makes a subtle elegant hand gesture while speaking. '
+        'Natural head movement and blinking. Camera: Medium shot, subtle cinematic slow push-in, stable framing. '
+        'Audio: Native Mandarin Chinese female voice (Standard Putonghua), confident, articulate, and professional, with accurate lip synchronization, '
+        'speaking in native Mandarin, "需要一位善于解决问题、值得信赖的人才吗？ABE就是您要找的人！"'
     ),
 }
 
