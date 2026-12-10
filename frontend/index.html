@@ -282,22 +282,22 @@
           <div class="space-y-2">
             <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400" data-i18n="s2OptA">Pilih Avatar AI (Bahasa Suara)</label>
             <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
-              <button type="button" id="avatar-btn-id" onclick="selectAvatar('id', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=540&h=960&fit=crop', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=180&h=320&fit=crop" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
+              <button type="button" id="avatar-btn-id" onclick="selectAvatar('id', './assets/id-avatar.png', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
+                <img src="./assets/id-avatar.png" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
                 <div>
                   <div class="text-[11px] sm:text-xs font-semibold text-zinc-100">Avatar A</div>
                   <div class="text-[9px] sm:text-[10px] font-mono text-violet-300">Indonesia</div>
                 </div>
               </button>
-              <button type="button" id="avatar-btn-en" onclick="selectAvatar('en', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=540&h=960&fit=crop', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=180&h=320&fit=crop" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
+              <button type="button" id="avatar-btn-en" onclick="selectAvatar('en', './assets/eng-avatar.png', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
+                <img src="./assets/eng-avatar.png" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
                 <div>
                   <div class="text-[11px] sm:text-xs font-semibold text-zinc-100">Avatar B</div>
                   <div class="text-[9px] sm:text-[10px] font-mono text-violet-300">English</div>
                 </div>
               </button>
-              <button type="button" id="avatar-btn-zh" onclick="selectAvatar('zh', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=540&h=960&fit=crop', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=180&h=320&fit=crop" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
+              <button type="button" id="avatar-btn-zh" onclick="selectAvatar('zh', './assets/zh-avatar.png', this)" class="preset-btn glass-card hover:border-violet-500/50 p-2 sm:p-2.5 rounded-2xl flex flex-col items-center gap-1.5 sm:gap-2 text-center transition">
+                <img src="./assets/zh-avatar.png" class="w-11 h-14 sm:w-12 sm:h-16 rounded-xl object-cover">
                 <div>
                   <div class="text-[11px] sm:text-xs font-semibold text-zinc-100">Avatar C</div>
                   <div class="text-[9px] sm:text-[10px] font-mono text-violet-300">中文 (ZH)</div>
@@ -462,7 +462,6 @@
   </footer>
 
   <script>
-    // Automatically stamped by GitHub Actions CI/CD during deploy (e.g., v1.0.14)
     const APP_RELEASE = "__APP_RELEASE__";
     const DISPLAY_RELEASE = APP_RELEASE.startsWith("__") ? "v1.0.0-dev" : APP_RELEASE;
 
@@ -496,6 +495,13 @@
       zh: "Mandarin (中文)"
     };
 
+    // Mapping video simulasi sesuai avatar bahasa
+    const SIMULATION_VIDEOS = {
+      id: "./assets/id-vid-simulation-result.mp4",
+      en: "./assets/eng-vid-simulation-result.mp4",
+      zh: "./assets/zh-vid-simulation-result.mp4"
+    };
+
     const TRANSLATIONS = {
       id: {
         layerFrontend: "FRONTEND APPLICATION",
@@ -511,7 +517,7 @@
         stat3: "HA & Automation",
         profTag: "ABE // AI & CLOUD ENGINEERING LAB",
         profTitle: "Production-Style Architecture Sandbox",
-        profBio: "Built by Abe as a live engineering sandbox untuk menguji dan mendemonstrasikan arsitektur backend cloud-native secara nyata—mengubah pengalaman membangun 3 produk SaaS (Impctfy, Locus AI, Geneta AI) menjadi cetak biru infrastruktur GCP lengkap dengan Terraform, Multi-Zone MIG, keyless CI/CD, dan observabilitas real-time.",
+        profBio: "Lingkungan lab ini dibangun oleh Abe untuk menguji dan mendemonstrasikan arsitektur backend cloud-native secara nyata—mengubah pengalaman membangun 3 produk SaaS (Impctfy, Locus AI, Geneta AI) menjadi cetak biru infrastruktur GCP lengkap dengan Terraform, Multi-Zone MIG, keyless CI/CD, dan observabilitas real-time.",
         projHeader: "Sistem & Produk yang Menginspirasi Lab Ini",
         projGeneta: "Platform AI image & video generation. Mengelola custom container model open-source via Self-Hosted GitHub Runner di VM GCP, Persistent Disk, Docker Registry, dan Serverless GPU.",
         projLocus: "Aplikasi AI Life Mentorship. Menghandle arsitektur backend cloud, user storage management, integrasi AI API, serta kestabilan layanan production.",
@@ -1224,7 +1230,7 @@
       function runSimulation() {
         isPreviewMode = true;
         const simJobId = "sim_" + Math.random().toString(36).substring(2, 9);
-        const sampleVid = "https://www.w3schools.com/html/mov_bbb.mp4";
+        const sampleVid = SIMULATION_VIDEOS[selectedVoiceLang] || SIMULATION_VIDEOS.en;
         
         setupScreen3(simJobId, "demo-node-asia-se2", "CLIENT_SIMULATION", false);
         document.getElementById('resultVideo').src = sampleVid;
@@ -1431,7 +1437,7 @@
       updateApiPillText();
     }
 
-    selectAvatar('id', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=540&h=960&fit=crop', document.getElementById('avatar-btn-id'));
+    selectAvatar('id', './assets/id-avatar.png', document.getElementById('avatar-btn-id'));
     setLanguage(currentLang);
     checkHealth();
     setInterval(checkHealth, 15000);
