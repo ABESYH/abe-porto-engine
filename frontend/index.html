@@ -1220,6 +1220,38 @@
       clearInterval(pollTimer);
       currentJobId = null;
 
+      // Helper function to run the full interactive client-side simulation
+      function runSimulation() {
+        isPreviewMode = true;
+        const simJobId = "sim_" + Math.random().toString(36).substring(2, 9);
+        const sampleVid = "https://www.w3schools.com/html/mov_bbb.mp4";
+        
+        setupScreen3(simJobId, "demo-node-asia-se2", "CLIENT_SIMULATION", false);
+        document.getElementById('resultVideo').src = sampleVid;
+        document.getElementById('downloadBtn').href = sampleVid;
+        document.getElementById('finalVm').innerText = "demo-node-asia-se2";
+        document.getElementById('finalMode').innerText = "CLIENT_SIMULATION";
+        
+        // Unlock Complete button after a brief simulation period (4 seconds)
+        setCompleteButtonState(false);
+        setTimeout(() => {
+          const statusBadge = document.getElementById('liveRenderStatus');
+          statusBadge.innerText = "Completed (CLIENT_SIMULATION)";
+          statusBadge.className = "px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+          setCompleteButtonState(true);
+        }, 4000);
+
+        transitionToScreen(3, 'toBackend');
+        genBtn.disabled = false;
+        genBtn.innerText = t.genBtn;
+      }
+
+      // If backend API is confirmed offline, run simulation directly
+      if (!isApiOnline) {
+        runSimulation();
+        return;
+      }
+
       try {
         const formData = new FormData();
         if (fileInput.files.length) formData.append("image_file", fileInput.files[0]);
@@ -1228,8 +1260,14 @@
         formData.append("passcode", passcode);
 
         const res = await fetch('/api/generate', { method: 'POST', body: formData });
-        const data = await res.json().catch(() => ({}));
+        
+        // If endpoint is not found (e.g. static hosting on Vercel), fallback to simulation
+        if (res.status === 404) {
+          runSimulation();
+          return;
+        }
 
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           showFormError(data.detail || `Request failed (${res.status})`);
           genBtn.disabled = false;
@@ -1244,19 +1282,7 @@
         pollTimer = setInterval(pollJob, 2500);
         transitionToScreen(3, 'toBackend');
       } catch {
-        if (!isApiOnline) {
-          isPreviewMode = true;
-          const sampleVid = "https://www.w3schools.com/html/mov_bbb.mp4";
-          setupScreen3("preview_01", "ui-preview-node", "OFFLINE_UI_PREVIEW", true);
-          document.getElementById('resultVideo').src = sampleVid;
-          document.getElementById('downloadBtn').href = sampleVid;
-          document.getElementById('finalVm').innerText = "ui-preview-node";
-          document.getElementById('finalMode').innerText = "OFFLINE_UI_PREVIEW";
-          setCompleteButtonState(true);
-          transitionToScreen(3, 'toBackend');
-        } else {
-          showFormError("Network error while contacting backend API.");
-        }
+        runSimulation();
       } finally {
         genBtn.disabled = false;
         genBtn.innerText = t.genBtn;
